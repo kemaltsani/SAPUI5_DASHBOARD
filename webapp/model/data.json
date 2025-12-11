@@ -1,0 +1,65 @@
+{
+  "kpi": {
+    "headCount": 1200,
+    "takeHomePay": 3500,
+    "employeeCost": 12000,
+    "benefitInKind": 40,
+    "totalCost": 60
+  },
+  "hc": [
+    { "month": "January", "value": 1000 },
+    { "month": "February", "value": 1010 },
+    { "month": "March", "value": 1020 },
+    { "month": "April", "value": 1030 },
+    { "month": "May", "value": 1040 },
+    { "month": "June", "value": 1050 },
+    { "month": "July", "value": 1060 },
+    { "month": "August", "value": 1070 },
+    { "month": "September", "value": 1080 },
+    { "month": "October", "value": 1090 },
+    { "month": "November", "value": 1100 },
+    { "month": "December", "value": 1110 }
+  ],
+  "employeeCost": [
+    { "month": "January", "amount": 900 },
+    { "month": "February", "amount": 925 },
+    { "month": "March", "amount": 950 },
+    { "month": "April", "amount": 975 },
+    { "month": "May", "amount": 1000 },
+    { "month": "June", "amount": 1025 },
+    { "month": "July", "amount": 1050 },
+    { "month": "August", "amount": 1075 },
+    { "month": "September", "amount": 1100 },
+    { "month": "October", "amount": 1125 },
+    { "month": "November", "amount": 1150 },
+    { "month": "December", "amount": 1175 }
+  ],
+  "benefitKind": [
+    { "month": "January", "amount": 30 },
+    { "month": "February", "amount": 32 },
+    { "month": "March", "amount": 34 },
+    { "month": "April", "amount": 36 },
+    { "month": "May", "amount": 38 },
+    { "month": "June", "amount": 40 },
+    { "month": "July", "amount": 42 },
+    { "month": "August", "amount": 44 },
+    { "month": "September", "amount": 46 },
+    { "month": "October", "amount": 48 },
+    { "month": "November", "amount": 50 },
+    { "month": "December", "amount": 52 }
+  ],
+  "totalCost": [
+    { "month": "January", "amount": 950 },
+    { "month": "February", "amount": 980 },
+    { "month": "March", "amount": 1010 },
+    { "month": "April", "amount": 1040 },
+    { "month": "May", "amount": 1070 },
+    { "month": "June", "amount": 1100 },
+    { "month": "July", "amount": 1130 },
+    { "month": "August", "amount": 1160 },
+    { "month": "September", "amount": 1190 },
+    { "month": "October", "amount": 1220 },
+    { "month": "November", "amount": 1250 },
+    { "month": "December", "amount": 1280 }
+  ]
+}
