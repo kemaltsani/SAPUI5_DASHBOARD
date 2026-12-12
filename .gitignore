@@ -8,3 +8,5 @@ mta-*
 resources
 archive.zip
 .*_mta_build_tmp
+# Local deployment settings (real SAP host, client, package, transport)
+ui5-deploy.local.yaml

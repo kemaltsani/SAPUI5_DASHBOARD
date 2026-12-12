@@ -45,11 +45,11 @@ webapp/
   util/         ValueHelp.js (value help dialogs for the filters)
   css/          style.css
   i18n/         texts
-  model/        models.js (device model), data.json (sample data, not loaded by the app)
+  model/        models.js (device model), data.json (dummy sample data, not loaded by the app)
   test/         unit and OPA integration test skeletons
 ui5.yaml          local preview configuration
 ui5-local.yaml    local preview with local UI5 resources
-ui5-deploy.yaml   deployment to the ABAP repository
+ui5-deploy.yaml   deployment template (placeholder values, see Deployment)
 ```
 
 ## Getting started
@@ -72,14 +72,24 @@ To preview against the SAP backend, configure a backend proxy in `ui5.yaml`
 
 ## Deployment
 
-The app is deployed to the ABAP repository as a BSP application with SAP Fiori tools:
+The app is deployed to the ABAP repository as a BSP application with SAP Fiori tools.
+
+`ui5-deploy.yaml` in this repository only contains placeholder values
+(`https://your-sap-host:44300`, client `000`, package `$TMP`).
+Keep your real system settings in a local, git-ignored copy:
+
+1. Copy `ui5-deploy.yaml` to `ui5-deploy.local.yaml`.
+2. In `ui5-deploy.local.yaml`, set `target.url`, `target.client`, `app.name`,
+   `app.package` and `app.transport` for your system.
+3. Deploy with the local file:
 
 ```bash
-npm run deploy-test   # dry run
-npm run deploy        # build and deploy (target, package and transport in ui5-deploy.yaml)
+npm run deploy-local-test   # dry run
+npm run deploy-local        # build and deploy to your system
 ```
 
-Update the transport request in `ui5-deploy.yaml` before each deployment.
+`ui5-deploy.local.yaml` is listed in `.gitignore`, so your host and transport numbers
+are never committed. Update the transport request before each deployment.
 
 ---
 
