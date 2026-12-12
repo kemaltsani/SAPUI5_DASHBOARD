@@ -74,11 +74,24 @@ html, body, .sapUiBody {
 }
 
 /* KPI Text — RESTORED */
-.kpiCard .sapMText,
+/* .kpiCard .sapMText,
 .kpiCard .kpiValue {
-  color: #1a252c !important;       /* dark text */
+  color: #1a252c !important;       
+  fill: #1a252c !important;
+} */
+
+/* Keep KPI value/title dark… */
+.kpiCard .sapMText:not(.kpiTrend),
+.kpiCard .kpiValue {
+  color: #1a252c !important;
   fill: #1a252c !important;
 }
+
+/* …but allow trend to be colored */
+.kpiCard .sapMText.kpiTrend.up    { color: #22c55e !important; }
+.kpiCard .sapMText.kpiTrend.down  { color: #ef4444 !important; }
+.kpiCard .sapMText.kpiTrend.neutral { color: #9ca3af !important; }
+
 
 /* .kpiValue {
   font-size: 20px !important;
@@ -754,4 +767,407 @@ svg .viz-value-axis text {
 
 .sapMSltLabel {
     color: white;
+}
+
+/* KPI fade + slide */
+.kpiValue {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Visible state */
+.kpiValue.kpiVisible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Heartbeat animation
+@keyframes kpiHeartbeat {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.05); }
+    40%  { transform: scale(1); }
+    60%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+} */
+
+/* Trigger class */
+/* .kpiHeartbeat {
+    animation: kpiHeartbeat 0.9s ease-in-out;
+} */
+
+@keyframes kpiHeartbeat {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.05); }
+    40%  { transform: scale(1); }
+    60%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.kpiHeartbeat {
+    animation: kpiHeartbeat 0.9s ease-in-out;
+}
+
+.themeToggleBtn {
+    transition: transform 0.3s ease;
+}
+
+.themeToggleBtn:hover {
+    transform: rotate(20deg);
+}
+
+/* Optional hover effect */
+.themeToggleBtn:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* =========================================================
+   FORCE THEME TOGGLE ICON COLOR IN PAGE HEADER
+   ========================================================= */
+
+/* Dark mode – page header icon */
+.darkPage .sapMPageHeader .themeToggleBtn,
+.darkPage .sapMBar .themeToggleBtn {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Light mode – page header icon */
+.lightPage .sapMPageHeader .themeToggleBtn,
+.lightPage .sapMBar .themeToggleBtn {
+    color: #1b2429 !important;
+    fill: #1b2429 !important;
+}
+
+/* Make sure SVG path inherits */
+.themeToggleBtn svg,
+.themeToggleBtn path {
+    fill: currentColor !important;
+}
+
+/* HEADER TOOLBAR ICON FIX */
+
+/* Dark mode */
+.darkPage .themeToggleBtn .sapMBtnIcon {
+    color: #ffffff !important;
+}
+
+/* Light mode */
+.lightPage .themeToggleBtn .sapMBtnIcon {
+    color: #1b2429 !important;
+}
+
+/* Ensure button itself stays visible */
+.themeToggleBtn {
+    opacity: 1 !important;
+    z-index: 10;
+}
+
+/* =========================================================
+   VERTICAL SPACING COMPACT MODE
+========================================================= */
+
+/* 1️⃣ Filter Bar → KPI */
+.dashboardFilterBar {
+    margin-bottom: 12px !important;   /* was ~28px */
+}
+
+/* 2️⃣ KPI Wrapper → Charts */
+.kpiWrapper {
+    margin-bottom: 8px !important;    /* tighten space */
+}
+
+/* KPI row itself */
+.kpiRow {
+    margin-bottom: 6px !important;
+}
+
+/* 3️⃣ Chart grid top spacing */
+#_IDGenGrid {
+    margin-top: 6px !important;
+}
+
+/* 4️⃣ Space BETWEEN chart rows */
+.vizPanel {
+    margin-top: 8px !important;       /* was too big */
+    margin-bottom: 8px !important;
+}
+
+/* Remove extra SAP grid spacing */
+.sapUiRespGrid {
+    row-gap: 8px !important;          /* default is large */
+}
+
+/* Ensure no hidden margins from grid items */
+.sapUiRespGridSpanL6,
+.sapUiRespGridSpanM12,
+.sapUiRespGridSpanS12 {
+    margin-bottom: 0 !important;
+}
+
+/* Remove accidental bottom gap after last chart */
+#_IDGenGrid > div:last-child .vizPanel {
+    margin-bottom: 0 !important;
+}
+
+/* =========================
+   SAC STYLE KPI
+========================= */
+
+.sacKpiCard {
+    background: #cfd8dc;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* Big number */
+.sacKpiCard .kpiValue {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Trend row */
+.kpiTrendRow {
+    margin-top: 2px;
+}
+
+/* Trend text */
+/* .kpiTrend {
+    font-size: 12px;
+    font-weight: 600;
+} */
+
+/* Semantic colors */
+.kpiTrend.up {
+    color: #1b9e77;   /* SAC green */
+}
+
+.kpiTrend.down {
+    color: #d32f2f;   /* SAC red */
+}
+
+.kpiTrend.neutral {
+    color: #607d8b;
+}
+
+.kpiHeartbeat {
+    animation: heartbeat 0.9s ease-in-out;
+}
+
+@keyframes heartbeat {
+    0%   { transform: scale(1); }
+    20%  { transform: scale(1.06); }
+    40%  { transform: scale(1); }
+    60%  { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* fade whole page content while busy */
+.pageLoading .sapMPageEnableScrolling,
+.pageLoading .sapMPageSection,
+.pageLoading .sapMPageSubHeader,
+.pageLoading .sapMPageHeader {
+  opacity: 0.35;
+  transition: opacity 180ms ease-in-out;
+}
+
+/* when loading removed -> back to normal */
+.sapMPageEnableScrolling,
+.sapMPageSection,
+.sapMPageSubHeader,
+.sapMPageHeader {
+  transition: opacity 180ms ease-in-out;
+}
+
+/* KPI trend text color */
+.up {
+  color: #22c55e !important;   /* green */
+}
+
+.down {
+  color: #ef4444 !important;   /* red */
+}
+
+.neutral {
+  color: #9ca3af !important;   /* gray */
+}
+
+/* whole trend line bigger */
+.kpiTrend {
+  font-size: 14px !important;   /* was 12px */
+  font-weight: 700 !important;
+}
+
+/* make the arrow bigger than the text */
+.kpiTrend .trendIcon {
+  font-size: 18px;              /* arrow size */
+  font-weight: 900;
+  display: inline-block;
+  transform: translateY(1px);   /* optional: align nicely */
+  margin-right: 4px;
+}
+
+/* Make trend line larger */
+.kpiTrend {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;              /* space between arrow and text */
+}
+
+/* Big arrow inserted by CSS */
+.kpiTrend.up::before {
+  content: "▲";
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.kpiTrend.down::before {
+  content: "▼";
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.kpiTrend.neutral::before {
+  content: "→";
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.filterArea { position: relative; }
+
+.aiPayrollBtn {
+  position: absolute;
+  right: 45px;   /* adjust to match your red box */
+  bottom: 30px;  /* adjust to match your red box */
+}
+
+.aiFormBox {
+  margin-top: 14px;
+}
+
+/* AI panel uses same "chart panel" look */
+.aiPanel {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+/* make textarea blend with panel style */
+.aiPanel .sapMTextAreaInner {
+  border-radius: 10px !important;
+}
+
+/* Reduce top spacing inside AI panel */
+#aiPayrollPanel .sapMPanelContent {
+  padding-top: 2px !important;   /* default is larger */
+}
+
+/* Reduce margin above TextArea */
+#aiPayrollPanel .sapMTextArea {
+  margin-top: 4px !important;
+}
+
+#aiPayrollPanel .sapMPanelContent {
+  padding-top: 4px !important;
+}
+
+/* .aiInsightWrapper {
+  padding: 1rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(30,41,59,0.96), rgba(15,23,42,0.96));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255,255,255,0.08);
+} */
+
+/* .aiInsightWrapper {
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffffff;                 
+  color: #1f2937;                       
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+} */
+
+.aiInsightWrapper img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+/* .aiInsightWrapper .sapMFT {
+  color: #e5e7eb;
+} */
+
+.aiInsightWrapper {
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1f2937;        /* default text color */
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.aiInsightWrapper * {
+  font-family: Arial, sans-serif;
+}
+
+.aiInsightWrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.aiInsightWrapper td {
+  padding: 6px 0;
+  vertical-align: top;
+}
+
+.aiInsightWrapper b {
+  font-weight: 700;
+}
+
+/* ======================================== */
+.kpiContainer{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;   /* slightly smaller gap so cards get wider */
+}
+
+/* KPI card */
+.kpiCard{
+    flex:1;
+    min-width:0;
+    padding:12px 14px;   /* slightly smaller padding */
+    border-radius:16px;
+}
+
+/* keep trend text on one line */
+.kpiTrend{
+    white-space:nowrap;
+    font-size:0.82rem;
+}
+
+/* number */
+.kpiValue{
+    white-space:nowrap;
+}
+
+.kpiTopRow{
+    gap:6px;
+}
+
+.kpiTitle{
+    font-weight:700;
+    font-size:0.9rem;
+    letter-spacing:0.2px;
+    opacity:0.9;
 }
